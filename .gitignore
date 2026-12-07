@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+
+# Data: downloaded prices and cached panels (re-created by the experiment scripts)
+data/
+
+# Results: keep the figures in git, not the large tables and logs
+results/**/*
+!results/**/
+!results/**/*.png
+
+# Private course and study materials (never publish)
+course_materials/
+*.pptx
+*.docx
+*.pdf

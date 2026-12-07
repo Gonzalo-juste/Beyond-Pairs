@@ -1,0 +1,19 @@
+{
+  "name": "Robust ensemble, broad universe",
+  "frozen": "2026-11-14, on development data only (prices up to 2022-12-31)",
+  "universe": "src/pilot2.py UNIVERSE + src/pilot2_universe2.py UNIVERSE2, every group with valid data",
+  "asset_classes": ["stocks", "equity ETFs", "metal ETFs", "bond ETFs", "currency ETFs", "commodity ETFs"],
+  "rules": [
+    {"T": 5, "rho": 0.5, "p_enter": 0.6}, {"T": 5, "rho": 0.5, "p_enter": 0.7}, {"T": 5, "rho": 0.5, "p_enter": 0.8}, {"T": 5, "rho": 0.5, "p_enter": 0.9},
+    {"T": 5, "rho": 1.0, "p_enter": 0.6}, {"T": 5, "rho": 1.0, "p_enter": 0.7}, {"T": 5, "rho": 1.0, "p_enter": 0.8}, {"T": 5, "rho": 1.0, "p_enter": 0.9},
+    {"T": 10, "rho": 0.5, "p_enter": 0.6}, {"T": 10, "rho": 0.5, "p_enter": 0.7}, {"T": 10, "rho": 0.5, "p_enter": 0.8}, {"T": 10, "rho": 0.5, "p_enter": 0.9},
+    {"T": 10, "rho": 1.0, "p_enter": 0.6}, {"T": 10, "rho": 1.0, "p_enter": 0.7}, {"T": 10, "rho": 1.0, "p_enter": 0.8}, {"T": 10, "rho": 1.0, "p_enter": 0.9}
+  ],
+  "target_risk": null,
+  "max_leverage": null,
+  "weights": "equal capital per group; each group's return is the average over the 16 rules; 1 unit of gross capital per trade",
+  "holdout": ["2023-01-01", "2026-11-13"],
+  "primary_test": "costs 5 bp per side; verdict as in pilot2_plan.md section 7",
+  "secondary_tests": ["costs 1 bp per side (realistic only for the most liquid assets)", "original 57 groups only", "new groups only", "by asset class",
+                      "nominal ensemble (rho = 0, same T and p) for comparison", "A pairs and B basket z baselines", "calibration"]
+}
