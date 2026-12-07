@@ -19,10 +19,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore")
 
-from pilot import (  # noqa: E402
+from beyond_pairs.pilot import (  # noqa: E402
     BACKUPS,
     END,
     GROUPS,
@@ -35,7 +34,7 @@ from pilot import (  # noqa: E402
     pilot_pairs,
     pilot_prob,
 )
-from strategies import metrics  # noqa: E402
+from beyond_pairs.strategies import metrics  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "results"

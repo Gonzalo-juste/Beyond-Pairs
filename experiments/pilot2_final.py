@@ -24,9 +24,9 @@ from pilot2_lib import PANEL, ROOT, as_series, load_panels, sharpe, stats  # noq
 from pilot2_strategy import run_strategy  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "experiments"))
-from pilot import MAX_MISSING, WINDOW, account_prop, pilot_basket, pilot_pairs  # noqa: E402
-from pilot2 import END, START, UNIVERSE, signal_panel  # noqa: E402
-from pilot2_universe2 import UNIVERSE2  # noqa: E402
+from beyond_pairs.pilot import MAX_MISSING, WINDOW, account_prop, pilot_basket, pilot_pairs  # noqa: E402
+from beyond_pairs.pilot2 import END, START, UNIVERSE, signal_panel  # noqa: E402
+from beyond_pairs.pilot2_universe2 import UNIVERSE2  # noqa: E402
 
 RAW = ROOT / "data" / "raw2"
 OUT = ROOT / "results"

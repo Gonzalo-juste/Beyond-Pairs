@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from pilot2 import daily_returns, signal_panel, trades_from_rule
-from simulation import MarketParams, simulate_market
+from beyond_pairs.pilot2 import daily_returns, signal_panel, trades_from_rule
+from beyond_pairs.simulation import MarketParams, simulate_market
 
 KW = dict(Ts=(5, 10), rhos=(0.0, 0.5), n_boot=30)
 RULE = {"T": 10, "rho": 0.5, "p_enter": 0.6}

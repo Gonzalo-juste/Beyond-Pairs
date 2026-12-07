@@ -34,7 +34,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore")
 
 import matplotlib  # noqa: E402
@@ -42,10 +41,10 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from cointegration import estimate_B  # noqa: E402
-from engine import run_engine  # noqa: E402
-from forecasting import fit_var1, forecast_cov, forecast_mean, half_lives  # noqa: E402
-from probability import (  # noqa: E402
+from beyond_pairs.cointegration import estimate_B  # noqa: E402
+from beyond_pairs.engine import run_engine  # noqa: E402
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean, half_lives  # noqa: E402
+from beyond_pairs.probability import (  # noqa: E402
     best_direction,
     direction_grid,
     prob_profit,
@@ -53,8 +52,8 @@ from probability import (  # noqa: E402
     switching_threshold,
     uncertainty_ratio,
 )
-from simulation import TRUE_B, MarketParams, simulate_market  # noqa: E402
-from uncertainty import bootstrap_ensemble  # noqa: E402
+from beyond_pairs.simulation import TRUE_B, MarketParams, simulate_market  # noqa: E402
+from beyond_pairs.uncertainty import bootstrap_ensemble  # noqa: E402
 
 T = 10
 C = 0.02

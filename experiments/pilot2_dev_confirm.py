@@ -11,8 +11,7 @@ from scipy.stats import norm
 from statsmodels.tsa.stattools import adfuller
 warnings.filterwarnings("ignore")
 from pilot2_lib import ROOT, load_panels
-sys.path.insert(0, str(ROOT / "src"))
-from pilot import WINDOW, rank_and_B
+from beyond_pairs.pilot import WINDOW, rank_and_B
 pd.set_option("display.width", 250)
 F = lambda v: f"{v:.2f}"
 panels = load_panels("dev")

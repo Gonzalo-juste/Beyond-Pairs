@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-import handoff as H
-from costs import round_trip_cost
-from inclusion import inclusion_derivative
+from beyond_pairs import handoff as H
+from beyond_pairs.costs import round_trip_cost
+from beyond_pairs.inclusion import inclusion_derivative
 
 RHO_LONG, RHO_SHORT = (2.025 - 0.15) / 2.8875, (2.025 + 0.15) / 2.8875
 

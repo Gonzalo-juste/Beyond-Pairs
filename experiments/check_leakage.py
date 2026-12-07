@@ -33,7 +33,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore")
 
 import matplotlib  # noqa: E402
@@ -41,9 +40,9 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from cointegration import johansen, normalise_on_rows  # noqa: E402
-from forecasting import fit_var1, forecast_cov, forecast_mean  # noqa: E402
-from simulation import SPREADS, TRUE_B, MarketParams, simulate_market  # noqa: E402
+from beyond_pairs.cointegration import johansen, normalise_on_rows  # noqa: E402
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean  # noqa: E402
+from beyond_pairs.simulation import SPREADS, TRUE_B, MarketParams, simulate_market  # noqa: E402
 
 N_TRAIN = 1000
 T = 10

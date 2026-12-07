@@ -14,8 +14,8 @@ import pandas as pd
 from scipy.linalg import eigh, null_space
 from statsmodels.tsa.stattools import adfuller
 
-from cointegration import johansen, normalise_on_rows, subspace_angles_deg
-from probability import scores
+from beyond_pairs.cointegration import johansen, normalise_on_rows, subspace_angles_deg
+from beyond_pairs.probability import scores
 
 # =============================================================================== item 1: rank gate
 #   r = 1 universe:  A = X, B = Y, C = X + Y + Z         (one stationary direction, b1)

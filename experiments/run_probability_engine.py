@@ -26,7 +26,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore")
 
 import matplotlib  # noqa: E402
@@ -34,13 +33,13 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from cointegration import estimate_B  # noqa: E402
-from costs import round_trip_cost  # noqa: E402
-from engine import brier, calibration_table, run_engine  # noqa: E402
-from forecasting import fit_var1, forecast_cov, forecast_mean  # noqa: E402
-from probability import best_direction, prob_profit, scores, uncertainty_ratio  # noqa: E402
-from simulation import MarketParams, simulate_market  # noqa: E402
-from uncertainty import bootstrap_ensemble  # noqa: E402
+from beyond_pairs.cointegration import estimate_B  # noqa: E402
+from beyond_pairs.costs import round_trip_cost  # noqa: E402
+from beyond_pairs.engine import brier, calibration_table, run_engine  # noqa: E402
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean  # noqa: E402
+from beyond_pairs.probability import best_direction, prob_profit, scores, uncertainty_ratio  # noqa: E402
+from beyond_pairs.simulation import MarketParams, simulate_market  # noqa: E402
+from beyond_pairs.uncertainty import bootstrap_ensemble  # noqa: E402
 
 T = 10
 RHOS = (0.0, 0.5, 1.0, 2.0)

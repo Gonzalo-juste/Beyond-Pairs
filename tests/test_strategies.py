@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from costs import round_trip_cost
-from simulation import MarketParams, simulate_market
-from strategies import (
+from beyond_pairs.costs import round_trip_cost
+from beyond_pairs.simulation import MarketParams, simulate_market
+from beyond_pairs.strategies import (
     _zband,
     account,
     basket_zscore,

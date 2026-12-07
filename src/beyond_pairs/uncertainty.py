@@ -26,8 +26,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from cointegration import estimate_B
-from forecasting import fit_var1
+from beyond_pairs.cointegration import estimate_B
+from beyond_pairs.forecasting import fit_var1
 
 
 @dataclass

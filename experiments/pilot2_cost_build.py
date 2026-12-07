@@ -6,8 +6,8 @@ import numpy as np
 warnings.filterwarnings("ignore")
 from pilot2_lib import PANEL, ROOT
 sys.path.insert(0, str(ROOT / "experiments"))
-from pilot import MAX_MISSING, WINDOW, account_prop, pilot_basket, pilot_pairs
-from pilot2 import DEV_END, UNIVERSE, signal_panel
+from beyond_pairs.pilot import MAX_MISSING, WINDOW, account_prop, pilot_basket, pilot_pairs
+from beyond_pairs.pilot2 import DEV_END, UNIVERSE, signal_panel
 from run_pilot2 import group_prices, load
 
 def one(args):

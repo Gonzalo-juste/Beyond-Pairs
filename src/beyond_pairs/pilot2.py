@@ -13,12 +13,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-import uncertainty
-from cointegration import johansen
-from forecasting import fit_var1, forecast_cov, forecast_mean, half_lives
-from inclusion import full_grid
-from pilot import REFIT, WINDOW, _rows_for_bootstrap, account_prop, rank_and_B, unit_costs
-from probability import best_direction
+from beyond_pairs import uncertainty
+from beyond_pairs.cointegration import johansen
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean, half_lives
+from beyond_pairs.inclusion import full_grid
+from beyond_pairs.pilot import REFIT, WINDOW, _rows_for_bootstrap, account_prop, rank_and_B, unit_costs
+from beyond_pairs.probability import best_direction
 
 START, END, DEV_END = "2010-01-01", "2026-11-13", "2022-12-31"
 CRYPTO_START = "2017-11-09"

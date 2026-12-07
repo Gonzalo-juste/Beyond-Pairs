@@ -22,7 +22,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore", category=np.exceptions.ComplexWarning)
 
 import matplotlib  # noqa: E402
@@ -30,15 +29,15 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from cointegration import (  # noqa: E402
+from beyond_pairs.cointegration import (  # noqa: E402
     adf_pvalue,
     johansen,
     normalise_on_rows,
     pairwise_engle_granger,
     subspace_angles_deg,
 )
-from forecasting import fit_var1, forecast_cov, forecast_mean, half_lives  # noqa: E402
-from simulation import ASSETS, SPREADS, TRUE_B, simulate_market, train_test_split  # noqa: E402
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean, half_lives  # noqa: E402
+from beyond_pairs.simulation import ASSETS, SPREADS, TRUE_B, simulate_market, train_test_split  # noqa: E402
 
 N_TRAIN = 1000
 HORIZONS = [1, 5, 10]

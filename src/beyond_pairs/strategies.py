@@ -31,11 +31,11 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.stattools import coint
 
-from cointegration import estimate_B
-from forecasting import fit_var1, forecast_cov, forecast_mean
-from inclusion import full_grid
-from probability import best_direction, prob_profit, scores
-from uncertainty import bootstrap_ensemble
+from beyond_pairs.cointegration import estimate_B
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean
+from beyond_pairs.inclusion import full_grid
+from beyond_pairs.probability import best_direction, prob_profit, scores
+from beyond_pairs.uncertainty import bootstrap_ensemble
 
 ENTRY_Z, EXIT_Z = 2.0, 0.5
 
