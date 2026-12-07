@@ -1,4 +1,7 @@
-# Beyond Pairs — research code (track B: experiments)
+# Beyond Pairs — research code
+
+Built by **Fabio Pena Rodriguez** and **Gonzalo Juste**, EUTIC Quant Division.
+Gonzalo led the theory (track A: the admission gate and its proofs); Fabio led the experiments and code (track B).
 
 EUTIC Quant final project. Research question, notation and the open decisions are in [research/spec.md](research/spec.md).
 
@@ -232,7 +235,7 @@ Steps: `run_pilot2.py download`, `run_pilot2.py dev`, `pilot2_dev.py describe|se
 
 ## Track A handoff checks (16 Nov 2026)
 
-Answers to section 11 of Gonzalo's Track A note. Write-up: [docs/Track_B_response_to_Track_A.pdf](docs/Track_B_response_to_Track_A.pdf). Code: `src/beyond_pairs/handoff.py`, `experiments/run_handoff.py item1|item2|item3|item3b|item45|item5mc|item6|figures`, tests in `tests/test_handoff.py`. Outputs: `results/handoff/`.
+Answers to section 11 of the Track A research note (Gonzalo Juste, 13 Nov 2026). Write-up: [docs/Track_B_response_to_Track_A.pdf](docs/Track_B_response_to_Track_A.pdf). Code: `src/beyond_pairs/handoff.py`, `experiments/run_handoff.py item1|item2|item3|item3b|item45|item5mc|item6|figures`, tests in `tests/test_handoff.py`. Outputs: `results/handoff/`.
 
 - **Rank gate:** exact algebra confirms Proposition 1; Johansen gets the rank right in 84–89% of 300 markets.
 - **Admission gate:** his Section 5 example is reproduced (crossings 0.6493506 / 0.7532468, Table 1 within 0.00004), and our Result 3 derivative equals his g − q.
