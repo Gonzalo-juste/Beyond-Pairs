@@ -1,7 +1,6 @@
 # Beyond Pairs — research code
 
 Built by **Fabio Pena Rodriguez** and **Gonzalo Juste**, EUTIC Quant Division.
-Gonzalo led the theory (track A: the admission gate and its proofs); Fabio led the experiments and code (track B).
 
 EUTIC Quant final project. Research question, notation and the open decisions are in [research/spec.md](research/spec.md).
 
