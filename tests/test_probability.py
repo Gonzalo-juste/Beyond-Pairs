@@ -2,9 +2,9 @@
 
 import numpy as np
 
-from costs import round_trip_cost
-from forecasting import VAR1Fit, forecast_cov, forecast_mean
-from probability import (
+from beyond_pairs.costs import round_trip_cost
+from beyond_pairs.forecasting import VAR1Fit, forecast_cov, forecast_mean
+from beyond_pairs.probability import (
     best_direction,
     direction_grid,
     prob_profit,
@@ -12,8 +12,8 @@ from probability import (
     switching_threshold,
     uncertainty_ratio,
 )
-from simulation import TRUE_B, MarketParams, simulate_market
-from uncertainty import bootstrap_ensemble
+from beyond_pairs.simulation import TRUE_B, MarketParams, simulate_market
+from beyond_pairs.uncertainty import bootstrap_ensemble
 
 A = np.array([0.8, 0.4])
 V = np.array([[1.0, 0.2], [0.2, 0.5]])
@@ -82,7 +82,7 @@ def test_probability_matches_monte_carlo():
 
 
 def test_bootstrap_M_shape_and_psd():
-    from cointegration import estimate_B
+    from beyond_pairs.cointegration import estimate_B
 
     P = simulate_market().prices.values[:1000]
     ens = bootstrap_ensemble(P, estimate_B(P), T=10, n_boot=50, rng=np.random.default_rng(1))

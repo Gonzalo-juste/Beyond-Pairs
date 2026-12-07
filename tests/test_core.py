@@ -1,8 +1,8 @@
 import numpy as np
 
-from cointegration import johansen, normalise_on_rows, subspace_angles_deg
-from forecasting import fit_var1, forecast_cov, forecast_mean, implied_K
-from simulation import TRUE_B, MarketParams, simulate_market
+from beyond_pairs.cointegration import johansen, normalise_on_rows, subspace_angles_deg
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean, implied_K
+from beyond_pairs.simulation import TRUE_B, MarketParams, simulate_market
 
 
 def test_true_spreads_are_exact():

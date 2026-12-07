@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from inclusion import (
+from beyond_pairs.inclusion import (
     best_with_support,
     best_without,
     exclusion_direction,
@@ -11,8 +11,8 @@ from inclusion import (
     inclusion_directions,
     inclusion_test,
 )
-from probability import direction_grid, scores
-from simulation import TRUE_B
+from beyond_pairs.probability import direction_grid, scores
+from beyond_pairs.simulation import TRUE_B
 
 V = np.array([[1.0, 0.3], [0.3, 0.6]])
 M = np.array([[0.30, -0.05], [-0.05, 0.04]])  # deliberately NOT proportional to V

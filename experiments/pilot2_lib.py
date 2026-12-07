@@ -10,10 +10,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from pilot import WINDOW, hac_t  # noqa: E402
-from pilot2 import daily_returns, trades_from_rule  # noqa: E402
+from beyond_pairs.pilot import WINDOW, hac_t  # noqa: E402
+from beyond_pairs.pilot2 import daily_returns, trades_from_rule  # noqa: E402
 
 PANEL = ROOT / "data" / "panel"
 

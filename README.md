@@ -2,7 +2,7 @@
 
 EUTIC Quant final project. Research question, notation and the open decisions are in [research/spec.md](research/spec.md).
 
-> **Claims are frozen (v1.0, 14 Nov 2026):** see [research/claims.md](research/claims.md). Only those claims and that wording go on the slides. Check that results and code are unchanged with `shasum -a 256 -c research/results.sha256`.
+> **Claims are frozen (v1.0, 14 Nov 2026):** see [research/claims.md](research/claims.md). Only those claims and that wording go on the slides. The checksums in `research/*.sha256` refer to the code as frozen, which is the git tag [`v1.0-frozen`](../../tree/v1.0-frozen) (files were later moved into `src/beyond_pairs/` without changing what they compute). They can only be checked on a machine that has the full `results/` tables, which are not in git.
 
 ## Setup
 
@@ -11,9 +11,11 @@ Python 3.11 or newer.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt   # exact versions + the beyond_pairs package (editable)
 pytest -q
 ```
+
+Code lives in the `beyond_pairs` package (`src/beyond_pairs/`), so scripts and notebooks use `from beyond_pairs.cointegration import johansen`.
 
 Price data (`data/`) and the large result tables (`results/`) are not in git: the experiment scripts download and regenerate them. Figures in `results/` are kept.
 
@@ -28,13 +30,13 @@ Price data (`data/`) and the large result tables (`results/`) are not in git: th
 
 | File | What it does |
 |---|---|
-| `src/simulation.py` | Synthetic market A = X, B = Y, C = X+Y+Z, D = 2X−Y+V (seed 42, rank 2) |
-| `src/cointegration.py` | Johansen rank and vectors, normalisation, subspace angles, ADF, pairwise Engle–Granger |
-| `src/forecasting.py` | VAR(1) on spreads, m_T, V_T, implied K, half-lives |
+| `src/beyond_pairs/simulation.py` | Synthetic market A = X, B = Y, C = X+Y+Z, D = 2X−Y+V (seed 42, rank 2) |
+| `src/beyond_pairs/cointegration.py` | Johansen rank and vectors, normalisation, subspace angles, ADF, pairwise Engle–Granger |
+| `src/beyond_pairs/forecasting.py` | VAR(1) on spreads, m_T, V_T, implied K, half-lives |
 | `experiments/run_experiment_a.py` | Recovers the truth from prices alone and checks forecasts out of sample |
-| `src/inclusion.py` | Leave-one-asset-out baskets, Result 3 one-sided derivative (4 pieces), exact-corner global search |
+| `src/beyond_pairs/inclusion.py` | Leave-one-asset-out baskets, Result 3 one-sided derivative (4 pieces), exact-corner global search |
 | `experiments/run_inclusion.py` | Marginal inclusion map + optional-asset study (Results 3–4) |
-| `src/strategies.py` | Pairs z-score, basket z-score, probability and robust selection; common daily accounting and metrics |
+| `src/beyond_pairs/strategies.py` | Pairs z-score, basket z-score, probability and robust selection; common daily accounting and metrics |
 | `experiments/run_experiment_c.py` | Four-strategy out-of-sample backtest, 4 markets × 300 seeds |
 | `results/` | Plot and JSON summary |
 
@@ -61,7 +63,7 @@ T = 10. "Spread of z-mean" = how far off one run's calibration typically is (ide
 - **Seed 42 decomposed:** V's +0.48 = leakage +0.21 + ordinary bad luck +0.27 (the oracle arm itself shows +0.27 on this test window).
 - **Walk-forward re-estimation removes the extra error** and brings calibration back to oracle level.
 
-## Probability engine (`src/costs.py`, `src/probability.py`, `src/uncertainty.py`, `src/engine.py`)
+## Probability engine (`src/beyond_pairs/costs.py`, `src/beyond_pairs/probability.py`, `src/beyond_pairs/uncertainty.py`, `src/beyond_pairs/engine.py`)
 
 - **Costs:** C(w) = 2 Σ 0.02·|wᵢ|, charged on w = B̂h.
 - **Scores:** Z(h) and Z_R(h). Both are scale-free in h, so the best direction is found on a 360-angle grid (rank 2).
@@ -118,7 +120,7 @@ Findings:
 
 Caveats: synthetic data; 10-day trades are opened daily, so they overlap (comparisons are paired, but per-trade Sharpe values can't be annualised); no position sizing or entry threshold; ρ was not tuned on test data (a fixed grid is reported).
 
-## Results 3 and 4: marginal asset inclusion (`src/inclusion.py`, `experiments/run_inclusion.py`)
+## Results 3 and 4: marginal asset inclusion (`src/beyond_pairs/inclusion.py`, `experiments/run_inclusion.py`)
 
 Run: `.venv/bin/python experiments/run_inclusion.py 300` (about 17 min). Design and formulas: [research/spec.md §3c](research/spec.md).
 
@@ -162,7 +164,7 @@ Findings:
 
 Caveats: synthetic data; the restricted universe with r = 2 is a single fixed basket, so A/B/D comparisons are lopsided; there is no fixed cost of adding an instrument; per-trade Sharpe values overlap (10-day trades opened daily) but comparisons are paired.
 
-## Experiment C: the four-strategy backtest (`src/strategies.py`, `experiments/run_experiment_c.py`)
+## Experiment C: the four-strategy backtest (`src/beyond_pairs/strategies.py`, `experiments/run_experiment_c.py`)
 
 Run: `.venv/bin/python experiments/run_experiment_c.py 300 8` (300 markets per scenario, 8 processes, about 8 min). Redraw the figure only: `... run_experiment_c.py replot`.
 
@@ -230,7 +232,7 @@ Steps: `run_pilot2.py download`, `run_pilot2.py dev`, `pilot2_dev.py describe|se
 
 ## Track A handoff checks (16 Nov 2026)
 
-Answers to section 11 of Gonzalo's Track A note. Write-up: [docs/Track_B_response_to_Track_A.pdf](docs/Track_B_response_to_Track_A.pdf). Code: `src/handoff.py`, `experiments/run_handoff.py item1|item2|item3|item3b|item45|item5mc|item6|figures`, tests in `tests/test_handoff.py`. Outputs: `results/handoff/`.
+Answers to section 11 of Gonzalo's Track A note. Write-up: [docs/Track_B_response_to_Track_A.pdf](docs/Track_B_response_to_Track_A.pdf). Code: `src/beyond_pairs/handoff.py`, `experiments/run_handoff.py item1|item2|item3|item3b|item45|item5mc|item6|figures`, tests in `tests/test_handoff.py`. Outputs: `results/handoff/`.
 
 - **Rank gate:** exact algebra confirms Proposition 1; Johansen gets the rank right in 84–89% of 300 markets.
 - **Admission gate:** his Section 5 example is reproduced (crossings 0.6493506 / 0.7532468, Table 1 within 0.00004), and our Result 3 derivative equals his g − q.

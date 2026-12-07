@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from pilot2_lib import WINDOW, as_series, group_trades
-from pilot2 import daily_returns
+from beyond_pairs.pilot2 import daily_returns
 
 
 def sized(tr: pd.DataFrame, spec: dict, k: int) -> pd.DataFrame:

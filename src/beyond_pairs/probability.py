@@ -19,7 +19,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.stats import norm
 
-from costs import DEFAULT_HALF_SPREAD, round_trip_cost
+from beyond_pairs.costs import DEFAULT_HALF_SPREAD, round_trip_cost
 
 
 def direction_grid(n_angles: int = 360) -> np.ndarray:

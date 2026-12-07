@@ -31,7 +31,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore")
 
 import matplotlib  # noqa: E402
@@ -42,12 +41,12 @@ from matplotlib.colors import ListedColormap  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 from scipy.linalg import solve_discrete_lyapunov  # noqa: E402
 
-from cointegration import estimate_B  # noqa: E402
-from engine import run_engine  # noqa: E402
-from forecasting import fit_var1, forecast_cov, forecast_mean  # noqa: E402
-from inclusion import inclusion_test, support_map  # noqa: E402
-from simulation import ASSETS, TRUE_B, MarketParams, simulate_market  # noqa: E402
-from uncertainty import bootstrap_ensemble  # noqa: E402
+from beyond_pairs.cointegration import estimate_B  # noqa: E402
+from beyond_pairs.engine import run_engine  # noqa: E402
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean  # noqa: E402
+from beyond_pairs.inclusion import inclusion_test, support_map  # noqa: E402
+from beyond_pairs.simulation import ASSETS, TRUE_B, MarketParams, simulate_market  # noqa: E402
+from beyond_pairs.uncertainty import bootstrap_ensemble  # noqa: E402
 
 T = 10
 C = 0.02

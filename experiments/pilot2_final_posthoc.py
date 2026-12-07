@@ -4,7 +4,7 @@ import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
 from pilot2_lib import ROOT, as_series, load_panels, stats
 from pilot2_strategy import run_strategy
-from pilot import hac_t
+from beyond_pairs.pilot import hac_t
 RULE = json.load(open(ROOT / "research" / "pilot2_rule.json"))
 spec = {k: RULE[k] for k in ["asset_classes", "rules", "target_risk", "max_leverage"]}
 nominal = {**spec, "rules": [{**r, "rho": 0.0} for r in RULE["rules"] if r["rho"] == 0.5]}

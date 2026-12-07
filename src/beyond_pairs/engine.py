@@ -15,12 +15,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from cointegration import estimate_B
-from costs import DEFAULT_HALF_SPREAD, gross_notional, round_trip_cost
-from forecasting import VAR1Fit, fit_var1, forecast_cov, forecast_mean
-from inclusion import full_grid, inclusion_test
-from probability import best_direction, direction_grid, prob_profit, scores
-from uncertainty import bootstrap_ensemble
+from beyond_pairs.cointegration import estimate_B
+from beyond_pairs.costs import DEFAULT_HALF_SPREAD, gross_notional, round_trip_cost
+from beyond_pairs.forecasting import VAR1Fit, fit_var1, forecast_cov, forecast_mean
+from beyond_pairs.inclusion import full_grid, inclusion_test
+from beyond_pairs.probability import best_direction, direction_grid, prob_profit, scores
+from beyond_pairs.uncertainty import bootstrap_ensemble
 
 
 def run_engine(

@@ -20,12 +20,11 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments"))
 warnings.filterwarnings("ignore")
 
-from pilot import MAX_MISSING, WINDOW, account_prop, pilot_basket, pilot_pairs  # noqa: E402
-from pilot2 import CRYPTO_START, DEV_END, END, START, UNIVERSE, bps_for, signal_panel  # noqa: E402
+from beyond_pairs.pilot import MAX_MISSING, WINDOW, account_prop, pilot_basket, pilot_pairs  # noqa: E402
+from beyond_pairs.pilot2 import CRYPTO_START, DEV_END, END, START, UNIVERSE, bps_for, signal_panel  # noqa: E402
 
 RAW = ROOT / "data" / "raw2"
 PANEL = ROOT / "data" / "panel"

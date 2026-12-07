@@ -8,3 +8,6 @@ pytest==9.2.0
 # Real-data studies only
 yfinance==1.8.0
 curl_cffi==0.17.0
+
+# The package itself, editable, so experiments and tests can `import beyond_pairs`
+-e .

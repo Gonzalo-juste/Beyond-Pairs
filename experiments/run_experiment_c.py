@@ -33,11 +33,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 warnings.filterwarnings("ignore")
 
-from simulation import MarketParams, simulate_market  # noqa: E402
-from strategies import (  # noqa: E402
+from beyond_pairs.simulation import MarketParams, simulate_market  # noqa: E402
+from beyond_pairs.strategies import (  # noqa: E402
     account,
     basket_zscore,
     metrics,

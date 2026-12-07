@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pilot import (
+from beyond_pairs.pilot import (
     account_prop,
     eligibility,
     hac_t,
@@ -14,7 +14,7 @@ from pilot import (
     rank_and_B,
     trade_pnl_prop,
 )
-from simulation import MarketParams, simulate_market
+from beyond_pairs.simulation import MarketParams, simulate_market
 
 VSLOW = np.array([[0.99, 0.03], [0.01, 0.80]])
 

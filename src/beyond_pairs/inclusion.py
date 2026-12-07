@@ -34,8 +34,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from costs import DEFAULT_HALF_SPREAD, round_trip_cost
-from probability import _quad, direction_grid, scores
+from beyond_pairs.costs import DEFAULT_HALF_SPREAD, round_trip_cost
+from beyond_pairs.probability import _quad, direction_grid, scores
 
 TOL = 1e-12
 

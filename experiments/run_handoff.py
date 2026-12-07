@@ -15,17 +15,16 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments"))
 warnings.filterwarnings("ignore")
 
-import handoff as H  # noqa: E402
-from cointegration import estimate_B  # noqa: E402
-from costs import round_trip_cost  # noqa: E402
-from forecasting import forecast_cov  # noqa: E402
-from inclusion import full_grid, inclusion_derivative  # noqa: E402
-from simulation import TRUE_B, MarketParams, simulate_market  # noqa: E402
-from uncertainty import bootstrap_ensemble  # noqa: E402
+from beyond_pairs import handoff as H  # noqa: E402
+from beyond_pairs.cointegration import estimate_B  # noqa: E402
+from beyond_pairs.costs import round_trip_cost  # noqa: E402
+from beyond_pairs.forecasting import forecast_cov  # noqa: E402
+from beyond_pairs.inclusion import full_grid, inclusion_derivative  # noqa: E402
+from beyond_pairs.simulation import TRUE_B, MarketParams, simulate_market  # noqa: E402
+from beyond_pairs.uncertainty import bootstrap_ensemble  # noqa: E402
 
 OUT = ROOT / "results" / "handoff"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -138,8 +137,8 @@ def item3():
 
 # --------------------------------------------------------------------------- item 3b: reconcile with C6
 def _item3b_seed(args):
-    import engine
-    import probability
+    from beyond_pairs import engine
+    from beyond_pairs import probability
 
     scen, s, n_angles = args
     F = SCEN[scen]
@@ -367,10 +366,10 @@ def item5_mc(reps=4000):
 def item6():
     """Collect the out-of-sample comparisons already run, in Gonzalo's format, and add the
     missing turnover for the P2 holdout (a reporting addition: no decision is re-made)."""
-    from pilot import WINDOW, account_prop
+    from beyond_pairs.pilot import WINDOW, account_prop
     from pilot2_lib import load_panels
     from pilot2_strategy import sized
-    from pilot2 import positions
+    from beyond_pairs.pilot2 import positions
     from pilot2_lib import group_trades
 
     rule = json.load(open(ROOT / "research" / "pilot2_rule.json"))

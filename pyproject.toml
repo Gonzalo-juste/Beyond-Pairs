@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beyond-pairs"
+version = "1.1.0"
+description = "Robust profitability scoring and marginal asset admission for multi-asset cointegrated statistical arbitrage"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Fabio Pena Rodriguez" }, { name = "Gonzalo Juste" }]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "statsmodels>=0.14",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+data = ["yfinance>=0.2", "curl_cffi>=0.7"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -18,12 +18,12 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.stattools import coint
 
-import uncertainty
-from cointegration import estimate_B, johansen, normalise_on_rows
-from forecasting import fit_var1, forecast_cov, forecast_mean
-from inclusion import full_grid
-from probability import best_direction, prob_profit, scores
-from strategies import ENTRY_Z, _unit_gross, _zband
+from beyond_pairs import uncertainty
+from beyond_pairs.cointegration import estimate_B, johansen, normalise_on_rows
+from beyond_pairs.forecasting import fit_var1, forecast_cov, forecast_mean
+from beyond_pairs.inclusion import full_grid
+from beyond_pairs.probability import best_direction, prob_profit, scores
+from beyond_pairs.strategies import ENTRY_Z, _unit_gross, _zband
 
 GROUPS = {
     "Gold": ["GLD", "GDX", "SLV", "GDXJ"],
